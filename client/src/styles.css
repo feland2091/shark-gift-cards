@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base { body { @apply bg-mist text-slate-800 antialiased; font-family: Inter, ui-sans-serif, system-ui, sans-serif; } }
+@layer components { .nav-item { @apply flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-500 transition hover:bg-white/10 hover:text-white; } .nav-item.active { @apply bg-aqua/15 text-white; } .card { @apply rounded-2xl border border-slate-100 bg-white shadow-soft; } }
