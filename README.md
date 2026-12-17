@@ -29,7 +29,7 @@ El QR contiene únicamente un identificador público no predecible. El saldo viv
 
 Para probar la interfaz desde otro computador o teléfono conectado a la misma red Wi-Fi:
 
-1. Ejecuta `npm run dev:network --workspace client` o `npm run dev` desde la raíz.
+1. Ejecuta `npm --prefix client run dev:network` o `npm run dev` desde la raíz.
 2. Obtén la IP local del computador servidor con `ipconfig` (por ejemplo, `192.168.1.25`).
 3. En el otro dispositivo abre `http://192.168.1.25:5173`.
 4. Si Windows Firewall solicita permiso para Node.js, permite el acceso en redes privadas.
