@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: shark-gift-cards-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shark_gift_cards
+      POSTGRES_USER: shark
+      POSTGRES_PASSWORD: shark_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - shark_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  shark_postgres_data:
