@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Acceso | Shark Gift Cards">
+  <main class="grid min-h-screen place-items-center bg-mist p-5">
+    <form id="login-form" class="card w-full max-w-md p-8">
+      <div class="mb-8 flex items-center gap-3"><div class="grid h-12 w-12 place-items-center rounded-xl bg-aqua font-black text-navy">S</div><div><p class="font-bold text-navy">Shark Gift Cards</p><p class="text-sm text-slate-500">Acceso interno de tienda</p></div></div>
+      <label class="block text-sm font-medium text-slate-600">Correo electrónico<input name="email" required autocomplete="username" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-aqua" /></label>
+      <label class="mt-4 block text-sm font-medium text-slate-600">Contraseña<input name="password" required type="password" autocomplete="current-password" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-aqua" /></label>
+      <p id="error" class="mt-4 hidden rounded-lg bg-red-50 p-3 text-sm text-red-700"></p>
+      <button class="mt-6 h-12 w-full rounded-xl bg-navy font-semibold text-white" type="submit">Iniciar sesión</button>
+    </form>
+  </main>
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#login-form');
+    const error = document.querySelector<HTMLParagraphElement>('#error');
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const response = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      const data = await response.json();
+      if (!response.ok) { if (error) { error.textContent = data.error ?? 'No fue posible iniciar sesión'; error.classList.remove('hidden'); } return; }
+      window.location.href = '/backoffice';
+    });
+  </script>
+</BaseLayout>

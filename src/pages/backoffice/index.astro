@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const user = Astro.locals.user!;
+---
+<BaseLayout title="BackOffice | Shark Gift Cards">
+  <main class="min-h-screen bg-mist p-6 sm:p-10"><section class="mx-auto max-w-4xl"><header class="mb-8 flex items-center justify-between"><div><p class="text-sm text-slate-500">BackOffice</p><h1 class="text-3xl font-bold text-navy">Resumen del negocio</h1></div><form method="post" action="/api/auth/logout"><button class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-navy">Cerrar sesión</button></form></header><div class="card p-6"><p class="text-sm text-slate-500">Sesión activa</p><p class="mt-2 font-semibold text-navy">{user.email}</p><p class="mt-1 text-sm text-slate-500">Rol: {user.role === 'admin' ? 'Administrador' : 'Empleado'}</p><p class="mt-6 text-slate-600">La shell Astro está protegida. Los módulos de tarjetas, POS, movimientos y usuarios se migrarán en las siguientes fases.</p></div></section></main>
+</BaseLayout>

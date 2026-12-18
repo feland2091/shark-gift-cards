@@ -22,9 +22,13 @@
     "@astrojs/netlify": "^6.6.5",
     "@astrojs/react": "^4.4.2",
     "@astrojs/tailwind": "^6.0.2",
+    "@types/pg": "^8.23.1",
     "astro": "^5.18.2",
     "concurrently": "^9.1.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }
